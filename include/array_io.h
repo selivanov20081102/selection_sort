@@ -51,8 +51,8 @@ void print_array(std::ostream& out, const int* data, std::size_t size);
  * @param size Число элементов.
  * @param stats Счетчики операций.
  */
-void print_results(std::ostream& out, const std::string& title, const int* data,
-                   std::size_t size, const SortStats& stats);
+void print_results(std::ostream& out, const std::string& title, const int* data, std::size_t size,
+                   const SortStats& stats);
 
 /**
  * @brief Вывод результата сравнения двух решений.

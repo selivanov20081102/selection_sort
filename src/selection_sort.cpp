@@ -8,8 +8,7 @@ namespace sorting {
 namespace {
 
 /// Индекс минимального элемента в части массива [start, size).
-std::size_t find_min_index(const int* data, std::size_t size, std::size_t start,
-                           SortStats& stats) {
+std::size_t find_min_index(const int* data, std::size_t size, std::size_t start, SortStats& stats) {
     std::size_t min_index = start;
     for (std::size_t j = start + 1; j < size; ++j) {
         ++stats.comparisons;
@@ -21,8 +20,7 @@ std::size_t find_min_index(const int* data, std::size_t size, std::size_t start,
 }
 
 /// Один шаг рекурсии: ставит минимум части [start, size) на место start и сортирует остаток.
-void sort_from(int* data, std::size_t size, std::size_t start, long long depth,
-               SortStats& stats) {
+void sort_from(int* data, std::size_t size, std::size_t start, long long depth, SortStats& stats) {
     ++stats.calls;
     if (depth > stats.max_depth) {
         stats.max_depth = depth;

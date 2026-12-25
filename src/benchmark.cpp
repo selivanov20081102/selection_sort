@@ -96,10 +96,10 @@ bool save_benchmark_csv(const std::string& path, const std::vector<BenchmarkRow>
     bool ok = std::fprintf(file, "n,naive_ms,recursive_ms,comparisons,swaps,calls,max_depth\n") > 0;
     for (const BenchmarkRow& row : rows) {
         if (row.recursive_run) {
-            ok = ok && std::fprintf(file, "%zu,%.3f,%.3f,%lld,%lld,%lld,%lld\n", row.n,
-                                    row.naive_ms, row.recursive_ms, row.naive.comparisons,
-                                    row.naive.swaps, row.recursive.calls,
-                                    row.recursive.max_depth) > 0;
+            ok =
+                ok && std::fprintf(file, "%zu,%.3f,%.3f,%lld,%lld,%lld,%lld\n", row.n, row.naive_ms,
+                                   row.recursive_ms, row.naive.comparisons, row.naive.swaps,
+                                   row.recursive.calls, row.recursive.max_depth) > 0;
         } else {
             ok = ok && std::fprintf(file, "%zu,%.3f,,%lld,%lld,,\n", row.n, row.naive_ms,
                                     row.naive.comparisons, row.naive.swaps) > 0;

@@ -96,15 +96,14 @@ int main() {
         check(selection_sort_recursive(data.data(), data.size()).swaps == 0, "рекурсивное");
     });
 
-    run(7, "массив в обратном порядке", [] { check_both({9, 8, 7, 6, 5, 4, 3, 2, 1}, "обратный"); });
+    run(7, "массив в обратном порядке",
+        [] { check_both({9, 8, 7, 6, 5, 4, 3, 2, 1}, "обратный"); });
 
-    run(8, "повторяющиеся и отрицательные числа", [] {
-        check_both({3, -1, 3, -1, 0, 0, -7, 3}, "повторы и отрицательные");
-    });
+    run(8, "повторяющиеся и отрицательные числа",
+        [] { check_both({3, -1, 3, -1, 0, 0, -7, 3}, "повторы и отрицательные"); });
 
-    run(9, "максимальные допустимые значения INT_MIN и INT_MAX", [] {
-        check_both({INT_MAX, 0, INT_MIN, INT_MAX, INT_MIN, -1}, "INT_MIN и INT_MAX");
-    });
+    run(9, "максимальные допустимые значения INT_MIN и INT_MAX",
+        [] { check_both({INT_MAX, 0, INT_MIN, INT_MAX, INT_MIN, -1}, "INT_MIN и INT_MAX"); });
 
     run(10, "число сравнений равно n(n - 1)/2", [] {
         std::vector<int> data(100);
@@ -125,9 +124,9 @@ int main() {
 
     run(12, "размер больше kMaxRecursionDepth: length_error", [] {
         std::vector<int> data(kMaxRecursionDepth + 1, 1);
-        check(throws<std::length_error>(
-                  [&] { selection_sort_recursive(data.data(), data.size()); }),
-              "рекурсивное");
+        check(
+            throws<std::length_error>([&] { selection_sort_recursive(data.data(), data.size()); }),
+            "рекурсивное");
     });
 
     run(13, "200 случайных массивов размером от 0 до 199 совпадают с std::sort", [] {

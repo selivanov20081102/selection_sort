@@ -67,8 +67,8 @@ void print_array(std::ostream& out, const int* data, std::size_t size) {
     out << '\n';
 }
 
-void print_results(std::ostream& out, const std::string& title, const int* data,
-                   std::size_t size, const SortStats& stats) {
+void print_results(std::ostream& out, const std::string& title, const int* data, std::size_t size,
+                   const SortStats& stats) {
     out << title << ": ";
     print_array(out, data, size);
     out << "  сравнений: " << stats.comparisons << ", обменов: " << stats.swaps;
